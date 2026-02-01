@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OUR Pixel Quest</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="not-loaded">
+
+    <h1 class="title">OUR ADVENTURE</h1>
+    <div id="hp" class="health-display">❤️❤️❤️</div>
+
+    <div class="console-body">
+        
+        <div class="joycon left">
+            <div class="small-btn minus"></div>
+            <div class="stick"></div>
+            <div class="d-pad">
+                <div class="btn arrow-up">▲</div>
+                <div class="btn arrow-left" onclick="move('left')">◀</div>
+                <div class="btn arrow-right" onclick="move('right')">▶</div>
+                <div class="btn arrow-down">▼</div>
+            </div>
+        </div>
+
+        <div id="game-screen">
+            <div id="start-overlay">
+                <div class="overlay-content">
+                    <h2 class="menu-title">OUR ADVENTURE</h2>
+                    <p class="menu-subtitle">A quest for my favorite human...</p>
+                    <button class="start-btn" onclick="startGame()">PRESS START</button>
+                    <audio id="bgm" src="bgm.mp3" loop></audio>
+                </div>
+            </div>
+
+            <div id="msg" class="game-message">
+                Ready to start the quest?
+            </div>
+
+            <div id="L" class="choice left-choice">Option Left</div>
+            <div id="R" class="choice right-choice">Option Right</div>
+
+            <div id="player" class="player"></div>
+            <div class="floor"></div>
+        </div>
+
+        <div class="joycon right">
+            <div class="small-btn plus"></div>
+            <div class="action-buttons">
+                <div class="btn btn-x">X</div>
+                <div class="btn btn-y">Y</div>
+                <div class="btn btn-a" onclick="jumpAndSelect()">A</div>
+                <div class="btn btn-b">B</div>
+            </div>
+            <div class="stick"></div>
+            <div class="home-btn" onclick="location.reload()" title="Restart"></div>
+        </div>
+        
+    </div>
+
+    <div id="victory-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

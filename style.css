@@ -1,0 +1,160 @@
+/* --- BASE STYLES --- */
+body { 
+    background: #222; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    color: white; 
+    font-family: 'Courier New', monospace; 
+    margin: 0;
+    min-height: 100vh;
+}
+
+.title { color: pink; margin-top: 20px; }
+.health-display { font-size: 30px; margin-bottom: 10px; }
+
+/* --- CONSOLE FRAME --- */
+.console-body {
+    display: flex;
+    align-items: center;
+    background: #1a1a1a;
+    padding: 10px;
+    border-radius: 40px; 
+    border: 10px solid #111;
+}
+
+#game-screen {
+    width: 500px;
+    height: 300px;
+    background-image: url('background.jpg'); 
+    background-size: cover;
+    background-position: center;
+    image-rendering: pixelated;
+    border: 15px solid #000; 
+    position: relative;
+    overflow: hidden;
+}
+
+/* --- JOYCONS --- */
+.joycon {
+    width: 140px;
+    height: 340px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.left { background: #00bee8; border-radius: 35px 0 0 35px; }
+.right { background: #ff5f53; border-radius: 0 35px 35px 0; }
+
+.stick {
+    width: 45px;
+    height: 45px;
+    background: #333;
+    border-radius: 50%;
+    border: 4px solid #111;
+}
+
+.d-pad, .action-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 35px);
+    grid-template-rows: repeat(3, 35px);
+    grid-template-areas: 
+        ".   up   ."
+        "left . right"
+        ". down .";
+    gap: 2px;
+}
+
+.arrow-up, .btn-x { grid-area: up; }
+.arrow-left, .btn-y { grid-area: left; }
+.arrow-right, .btn-a { grid-area: right; }
+.arrow-down, .btn-b { grid-area: down; }
+
+.btn { 
+    width: 35px; height: 35px; 
+    background: #333; border: 2px solid #000; 
+    border-bottom: 4px solid #000; 
+    color: white; display: flex; 
+    align-items: center; justify-content: center; 
+    cursor: pointer; border-radius: 50%;
+}
+
+.btn:active { transform: translateY(2px); border-bottom: 1px solid #000; }
+.btn-a { background: #ff0040 !important; }
+
+/* --- GAMEPLAY --- */
+.player {
+    position: absolute;
+    bottom: 18px; left: 220px;
+    width: 80px; height: 80px; 
+    background-image: url('hero.jpg'); 
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    image-rendering: pixelated; 
+    transition: left 0.4s linear, bottom 0.3s ease;
+    z-index: 10;
+}
+
+.game-message { text-align: center; padding: 10px; font-weight: bold; color: #023047; font-size: 14px; background: rgba(255,255,255,0.8); }
+
+.choice { 
+    position: absolute; top: 70px; width: 130px; 
+    padding: 8px; background: white; border: 4px solid #000; 
+    color: #000; font-size: 12px; text-align: center; font-weight: bold; 
+}
+
+.left-choice { left: 30px; }
+.right-choice { right: 30px; }
+
+/* --- OVERLAY --- */
+#start-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: #000; 
+    display: flex; justify-content: center; align-items: center;
+    z-index: 100;
+}
+
+.menu-title { color: #ffb7c5; font-size: 28px; text-transform: uppercase; }
+.start-btn {
+    background: #ff0040; color: white; border: none; padding: 12px 24px;
+    font-size: 18px; cursor: pointer; border-radius: 4px;
+    box-shadow: 0 4px 0 #800020;
+}
+
+/* --- FINAL SCRAPBOOK SCREEN --- */
+#final-screen {
+    position: fixed; 
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: #fff0f3; 
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    z-index: 1000; 
+}
+
+.scattered { 
+    position: absolute; 
+    width: 200px; 
+    border: 10px solid white; 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1); 
+}
+
+.media-0 { top: 10%; left: 10%; transform: rotate(-15deg); }
+.media-1 { top: 15%; right: 10%; transform: rotate(10deg); }
+.media-2 { bottom: 15%; left: 15%; transform: rotate(5deg); }
+.media-3 { bottom: 10%; right: 15%; transform: rotate(-10deg); }
+
+.love-text { 
+    color: #ff0040; font-size: 2.5rem; 
+    text-shadow: 2px 2px white; text-align: center;
+    z-index: 10;
+}
+.bouquet {
+    width: 600px;       /* Change this number to whatever size looks best */
+    height: auto;        /* Keeps the image from looking stretched */
+    display: block;
+    margin: 0 auto 10px; /* Centers it and adds a little gap above the text */
+}
